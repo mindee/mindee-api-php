@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace V2\ClientOptions;
 
-use Mindee\V2\ClientOptions\BaseClassificationProductParameters;
+use Mindee\V2\ClientOptions\BaseClassifierProductParameters;
 use PHPUnit\Framework\TestCase;
 use TypeError;
 
-class BaseClassificationProductParametersTest extends TestCase
+class BaseClassifierProductParametersTest extends TestCase
 {
     public function testSerialization(): void
     {
-        $params = new class ('model-id', 'alias', ['first-id', 'second-id']) extends BaseClassificationProductParameters {
+        $params = new class ('model-id', 'alias', ['first-id', 'second-id']) extends BaseClassifierProductParameters {
             public static string $slug = 'test';
         };
 
@@ -31,7 +31,7 @@ class BaseClassificationProductParametersTest extends TestCase
     public function testRejectsNonStringContext(): void
     {
         $this->expectException(TypeError::class);
-        new class ('model-id', null, null, 123) extends BaseClassificationProductParameters {
+        new class ('model-id', null, null, 123) extends BaseClassifierProductParameters {
             public static string $slug = 'test';
         };
     }
