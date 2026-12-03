@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Mindee\V2\Product\Crop\Params;
 
-use Mindee\V2\ClientOptions\BaseClassificationProductParameters;
+use Mindee\V2\ClientOptions\BaseClassifierProductParameters;
 
 /**
  * Parameters accepted by the asynchronous Crop product endpoint.
  */
-class CropParameters extends BaseClassificationProductParameters
+class CropParameters extends BaseClassifierProductParameters
 {
     /**
      * @var string Slug of the product.

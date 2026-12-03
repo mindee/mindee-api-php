@@ -7,7 +7,7 @@ namespace Mindee\V2\ClientOptions;
 /**
  * Base parameters for utility products chained to extraction.
  */
-abstract class BaseClassificationProductParameters extends BaseProductParameters
+abstract class BaseClassifierProductParameters extends BaseProductParameters
 {
     /**
      * @param string $modelId ID of the model.

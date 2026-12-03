@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Mindee\V2\Product\Classification\Params;
 
-use Mindee\V2\ClientOptions\BaseClassificationProductParameters;
+use Mindee\V2\ClientOptions\BaseClassifierProductParameters;
 
 /**
  * Parameters accepted by the asynchronous Classification product endpoint.
  */
-class ClassificationParameters extends BaseClassificationProductParameters
+class ClassificationParameters extends BaseClassifierProductParameters
 {
     /**
      * @var string Slug of the prodcut.

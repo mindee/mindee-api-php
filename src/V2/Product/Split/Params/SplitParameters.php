@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Mindee\V2\Product\Split\Params;
 
-use Mindee\V2\ClientOptions\BaseClassificationProductParameters;
+use Mindee\V2\ClientOptions\BaseClassifierProductParameters;
 
 /**
  * Parameters for a split utility inference.
  */
-class SplitParameters extends BaseClassificationProductParameters
+class SplitParameters extends BaseClassifierProductParameters
 {
     /**
      * @var string Slug of the endpoint.
