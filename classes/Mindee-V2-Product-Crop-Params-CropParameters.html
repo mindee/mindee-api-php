@@ -146,7 +146,7 @@
     CropParameters
 
         <span class="phpdocumentor-element__extends">
-        extends <a href="classes/Mindee-V2-ClientOptions-BaseProductParameters.html"><abbr title="\Mindee\V2\ClientOptions\BaseProductParameters">BaseProductParameters</abbr></a>
+        extends <a href="classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html"><abbr title="\Mindee\V2\ClientOptions\BaseClassifierProductParameters">BaseClassifierProductParameters</abbr></a>
     </span>
     
             <div class="phpdocumentor-element__package">
@@ -206,6 +206,12 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
+    <a class="" href="classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#property_extractionTextContext">$extractionTextContext</a>
+    <span>
+                        &nbsp;: string|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Mindee-V2-ClientOptions-BaseProductParameters.html#property_modelId">$modelId</a>
     <span>
                         &nbsp;: string            </span>
@@ -238,7 +244,7 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Mindee-V2-ClientOptions-BaseProductParameters.html#method_getRequestParameters">getRequestParameters()</a>
+    <a class="" href="classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#method_getRequestParameters">getRequestParameters()</a>
     <span>
                                 &nbsp;: array&lt;string, string&gt;    </span>
 </dt>
@@ -290,6 +296,43 @@
         <section class="phpdocumentor-description"><p>Optional file alias.</p>
 </section>
 
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -public
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_extractionTextContext">
+        $extractionTextContext
+        <a href="classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#property_extractionTextContext" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/V2/ClientOptions/BaseClassifierProductParameters.php"><a href="files/src-v2-clientoptions-baseclassifierproductparameters.html"><abbr title="src/V2/ClientOptions/BaseClassifierProductParameters.php">BaseClassifierProductParameters.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">22</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__type">string|null</span>
+    <span class="phpdocumentor-signature__name">$extractionTextContext</span>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
     
 
         
@@ -433,14 +476,14 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/V2/Product/Crop/Params/CropParameters.php"><a href="files/src-v2-product-crop-params-cropparameters.html"><abbr title="src/V2/Product/Crop/Params/CropParameters.php">CropParameters.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">24</span>
+    <span class="phpdocumentor-element-found-in__line">25</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$modelId</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$alias</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, string&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$webhookIds</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$modelId</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$alias</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, string&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$webhookIds</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$extractionTextContext</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -475,6 +518,15 @@
 </section>
 
             </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$extractionTextContext</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Additional context for the chained extraction model.</p>
+</section>
+
+            </dd>
             </dl>
 
     
@@ -491,13 +543,13 @@
 >
     <h4 class="phpdocumentor-element__name" id="method_getRequestParameters">
         getRequestParameters()
-        <a href="classes/Mindee-V2-ClientOptions-BaseProductParameters.html#method_getRequestParameters" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#method_getRequestParameters" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/V2/ClientOptions/BaseProductParameters.php"><a href="files/src-v2-clientoptions-baseproductparameters.html"><abbr title="src/V2/ClientOptions/BaseProductParameters.php">BaseProductParameters.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="src/V2/ClientOptions/BaseClassifierProductParameters.php"><a href="files/src-v2-clientoptions-baseclassifierproductparameters.html"><abbr title="src/V2/ClientOptions/BaseClassifierProductParameters.php">BaseClassifierProductParameters.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">48</span>
+    <span class="phpdocumentor-element-found-in__line">30</span>
 
     </aside>
 
@@ -549,6 +601,7 @@
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/Mindee-V2-ClientOptions-BaseProductParameters.html#property_alias">$alias</a></li>
+                                                    <li class=""><a href="classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#property_extractionTextContext">$extractionTextContext</a></li>
                                                     <li class=""><a href="classes/Mindee-V2-ClientOptions-BaseProductParameters.html#property_modelId">$modelId</a></li>
                                                     <li class=""><a href="classes/Mindee-V2-Product-Crop-Params-CropParameters.html#property_slug">$slug</a></li>
                                                     <li class=""><a href="classes/Mindee-V2-ClientOptions-BaseProductParameters.html#property_webhookIds">$webhookIds</a></li>
@@ -559,7 +612,7 @@
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/Mindee-V2-Product-Crop-Params-CropParameters.html#method___construct">__construct()</a></li>
-                                            <li class=""><a href="classes/Mindee-V2-ClientOptions-BaseProductParameters.html#method_getRequestParameters">getRequestParameters()</a></li>
+                                            <li class=""><a href="classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#method_getRequestParameters">getRequestParameters()</a></li>
                                     </ul>
             </li>
                     </ul>

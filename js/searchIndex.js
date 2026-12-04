@@ -5491,6 +5491,26 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Mindee-V2-ClientOptions-BaseAnnotationParameters.html#property_documentId"
         },                {
+            "fqsen": "\\Mindee\\V2\\ClientOptions\\BaseClassifierProductParameters",
+            "name": "BaseClassifierProductParameters",
+            "summary": "Base\u0020parameters\u0020for\u0020utility\u0020products\u0020chained\u0020to\u0020extraction.",
+            "url": "classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html"
+        },                {
+            "fqsen": "\\Mindee\\V2\\ClientOptions\\BaseClassifierProductParameters\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#method___construct"
+        },                {
+            "fqsen": "\\Mindee\\V2\\ClientOptions\\BaseClassifierProductParameters\u003A\u003AgetRequestParameters\u0028\u0029",
+            "name": "getRequestParameters",
+            "summary": "Gets\u0020the\u0020request\u0020parameters\u0020for\u0020the\u0020enqueue\u0020request.",
+            "url": "classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#method_getRequestParameters"
+        },                {
+            "fqsen": "\\Mindee\\V2\\ClientOptions\\BaseClassifierProductParameters\u003A\u003A\u0024extractionTextContext",
+            "name": "extractionTextContext",
+            "summary": "",
+            "url": "classes/Mindee-V2-ClientOptions-BaseClassifierProductParameters.html#property_extractionTextContext"
+        },                {
             "fqsen": "\\Mindee\\V2\\ClientOptions\\BaseProductParameters",
             "name": "BaseProductParameters",
             "summary": "Base\u0020parameters\u0020for\u0020running\u0020an\u0020inference.",
@@ -5528,7 +5548,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Mindee\\V2\\ClientOptions\\BaseRagDocumentUploadParameters",
             "name": "BaseRagDocumentUploadParameters",
-            "summary": "Base\u0020parameters\u0020for\u0020annotation\u0020operations.",
+            "summary": "Base\u0020parameters\u0020for\u0020document\u0020upload\u0020operations.",
             "url": "classes/Mindee-V2-ClientOptions-BaseRagDocumentUploadParameters.html"
         },                {
             "fqsen": "\\Mindee\\V2\\ClientOptions\\BaseRagDocumentUploadParameters\u003A\u003A__construct\u0028\u0029",
