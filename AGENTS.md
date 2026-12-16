@@ -1,3 +1,17 @@
+## Code Creation
+- Limit actions to what is asked for, don't fix or add anything on your own. Don't be eager.
+  If there are problems, unforeseen consequences, or inconsistencies with instructions: stop and ask for clarification or confirmation.
+- Method and class descriptions should be succinct and to the point.
+  Never describe in detail *what* is done, this is what the code is for.
+  If you feel it's important to describe *why* something is done, ask for confirmation before writing.
+
+## Code Conversion
+- When given code in another language for conversion, keep the original's overall naming for class, variable, and function names.
+  Only adjust as needed to conform to PHP conventions, ex `my_method` or `MyMethodAsync` (C#) become `myMethod`.
+
+## Version Support
+- No effort is made to support PHP versions older than `8.1`, and no guarantees are provided.
+
 ## Releases
 - A release must be in a separate branch called `release/X.X.X` where X.X.X is the version number.
 - The version number is defined in `VERSION` of the `src/version.php` file.

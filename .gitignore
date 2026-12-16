@@ -34,3 +34,4 @@ tests/LocalTestNotUnit.php
 /output/
 local_test/
 LocalTest.php
+.phpactor.json
