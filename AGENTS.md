@@ -12,6 +12,15 @@
 ## Version Support
 - No effort is made to support PHP versions older than `8.1`, and no guarantees are provided.
 
+## Code Linting
+- Run `prek run -a` to lint and format the code.
+
+## Testing
+- Test fixtures are located in the `./tests/data` directory, this is a submodule shared with other Mindee SDKs.
+- Prefer higher level tests using the shared fixtures rather than low-level tests using inline fixtures.
+- Test descriptions are in indicative mood, i.e. "X does Y" or "X does Y when Z".
+  Descriptions must be unique within their test suite/class.
+
 ## Releases
 - A release must be in a separate branch called `release/X.X.X` where X.X.X is the version number.
 - The version number is defined in `VERSION` of the `src/version.php` file.
