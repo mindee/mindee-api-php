@@ -97,8 +97,15 @@ composer install
 
 In an existing clone, run `git submodule update --init --recursive` instead.
 
-`composer install` also sets up Git hooks through [Whisky](https://github.com/ProjektGopher/whisky): `composer lint`
-runs before each commit, and `composer test:unit` before each push.
+Git hooks are managed with [prek](https://prek.j178.dev) (install it first). Set them up once with:
+
+```bash
+prek install --hook-type pre-commit
+```
+
+```bash
+prek run -a
+```
 
 ### PDF and image features: the bernard-ledit extension
 
@@ -168,12 +175,10 @@ composer format    # applies php-cs-fixer's and Rector's fixes
 
 ### Git Commit Messages
 
-* Start the message with the [gitmoji](https://gitmoji.dev/) that fits the change, followed by a short description in
-  lowercase
+* Start the message with the [gitmoji](https://gitmoji.dev/) that fits the change, followed by a short description in lowercase
 * Use the present tense ("add feature" not "added feature")
 * Use the imperative mood ("move cursor to..." not "moves cursor to...")
 * Limit the first line to 72 characters or fewer
-* Reference issues and pull requests liberally after the first line
 
 Examples:
 
