@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace V2\Product;
+namespace V2\Product\Classification;
 
 use Mindee\Input\PathInput;
 use Mindee\V2\Client;

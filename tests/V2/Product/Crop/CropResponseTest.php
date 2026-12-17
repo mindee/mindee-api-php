@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace V2\Product;
+namespace V2\Product\Crop;
 
 use PHPUnit\Framework\TestCase;
 use TestingUtilities;
@@ -12,7 +12,7 @@ use Mindee\Geometry\Point;
 /**
  * Crop unit tests.
  */
-class CropTest extends TestCase
+class CropResponseTest extends TestCase
 {
     /**
      * Load a JSON sample and return its decoded contents.

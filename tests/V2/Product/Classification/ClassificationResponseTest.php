@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace V2\Product;
+namespace V2\Product\Classification;
 
 use PHPUnit\Framework\TestCase;
 use TestingUtilities;
@@ -11,7 +11,7 @@ use Mindee\V2\Product\Classification\ClassificationResponse;
 /**
  * Classification unit tests.
  */
-class ClassificationTest extends TestCase
+class ClassificationResponseTest extends TestCase
 {
     /**
      * Load a JSON sample and return its decoded contents.
