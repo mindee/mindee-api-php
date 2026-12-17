@@ -1,4 +1,4 @@
-name: Unit Tests without PDF support
+name: Unit Tests
 
 on:
   workflow_call:
@@ -8,48 +8,8 @@ defaults:
     shell: bash
 
 jobs:
-  no-pdf:
-    name: Unit Tests on ${{ matrix.os }} without PDF support (PHP ${{ matrix.php-version }})
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      # Every PHP version on Linux; only the oldest and newest on macOS and Windows.
-      matrix:
-        os:
-          - ubuntu-latest
-        php-version:
-          - 8.1
-          - 8.2
-          - 8.3
-          - 8.4
-          - 8.5
-        include:
-          - { os: macos-latest, php-version: 8.1 }
-          - { os: macos-latest, php-version: 8.5 }
-          - { os: windows-latest, php-version: 8.1 }
-          - { os: windows-latest, php-version: 8.5 }
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-
-      - name: Set up PHP ${{ matrix.php-version }}
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-version }}
-          extensions: curl, fileinfo, json
-
-      - name: Install dependencies
-        uses: ramsey/composer-install@v3
-
-      - name: Unit testing with phpunit
-        env:
-          MINDEE_API_KEY: ${{ secrets.MINDEE_API_KEY_SE_TESTS }}
-        run: php vendor/bin/phpunit -c tests/bernardleditfeatures.xml
-
-  with-pdf:
-    name: Unit Tests on ${{ matrix.os }} with PDF support (PHP ${{ matrix.php-version }})
+  unit-tests:
+    name: Unit Tests on ${{ matrix.os }} (PHP ${{ matrix.php-version }})
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -81,6 +41,12 @@ jobs:
           extensions: curl, fileinfo, json
           tools: pie
 
+      - name: Install dependencies
+        uses: ramsey/composer-install@v3
+
+      - name: Unit testing without PDF support
+        run: php vendor/bin/phpunit -c tests/bernardleditfeatures.xml
+
       - name: Install bernard-ledit extension
         if: runner.os != 'Windows'
         run: bash tools/install-bernard-ledit.sh
@@ -96,10 +62,7 @@ jobs:
           }
           php -r 'echo "bernard_ledit ", phpversion("bernard_ledit"), PHP_EOL;'
 
-      - name: Install dependencies
-        uses: ramsey/composer-install@v3
-
-      - name: Unit testing with phpunit
+      - name: Unit testing with PDF support
         env:
           MINDEE_API_KEY: ${{ secrets.MINDEE_API_KEY_SE_TESTS }}
         run: php vendor/bin/phpunit -c tests/phpunit.xml
