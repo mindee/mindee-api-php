@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace V2\Product;
+namespace V2\Product\Ocr;
 
 use PHPUnit\Framework\TestCase;
 use TestingUtilities;
@@ -11,7 +11,7 @@ use Mindee\V2\Product\Ocr\OcrResponse;
 /**
  * Ocr unit tests.
  */
-class OcrTest extends TestCase
+class OcrResponseTest extends TestCase
 {
     /**
      * Load a JSON sample and return its decoded contents.
