@@ -16,7 +16,7 @@
 - Run `prek run -a` to lint and format the code.
 
 ## Testing
-- Test fixtures are located in the `./tests/data` directory, this is a submodule shared with other Mindee SDKs.
+- Test fixtures are located in the `./tests/resources` directory, this is a submodule shared with other Mindee SDKs.
 - Prefer higher level tests using the shared fixtures rather than low-level tests using inline fixtures.
 - Test descriptions are in indicative mood, i.e. "X does Y" or "X does Y when Z".
   Descriptions must be unique within their test suite/class.

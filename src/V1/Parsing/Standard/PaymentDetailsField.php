@@ -31,6 +31,10 @@ class PaymentDetailsField extends BaseField
      * @var string|null Bank's SWIFT code.
      */
     public ?string $swift;
+    /**
+     * @var string|null UK and Irish sort code (6 digits).
+     */
+    public ?string $sortCode;
 
     /**
      * Gets the value of any given key.
@@ -83,6 +87,7 @@ class PaymentDetailsField extends BaseField
         $this->routingNumber = $this->getValue($rawPrediction, $routingNumberKey);
         $this->iban = $this->getValue($rawPrediction, $ibanKey);
         $this->swift = $this->getValue($rawPrediction, $swiftKey);
+        $this->sortCode = $this->getValue($rawPrediction, 'sort_code');
     }
 
     /**
@@ -102,6 +107,9 @@ class PaymentDetailsField extends BaseField
         }
         if (isset($this->swift)) {
             $outStr .= $this->swift . '; ';
+        }
+        if (isset($this->sortCode)) {
+            $outStr .= $this->sortCode . '; ';
         }
 
         return trim($outStr);
