@@ -2821,6 +2821,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Mindee-V1-Parsing-Standard-PaymentDetailsField.html#property_swift"
         },                {
+            "fqsen": "\\Mindee\\V1\\Parsing\\Standard\\PaymentDetailsField\u003A\u003A\u0024sortCode",
+            "name": "sortCode",
+            "summary": "",
+            "url": "classes/Mindee-V1-Parsing-Standard-PaymentDetailsField.html#property_sortCode"
+        },                {
             "fqsen": "\\Mindee\\V1\\Parsing\\Standard\\PositionField",
             "name": "PositionField",
             "summary": "A\u0020field\u0020indicating\u0020a\u0020position\u0020or\u0020area\u0020on\u0020the\u0020document.",
