@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mindee\V2\Product\Extraction;
 
 use Mindee\V2\Parsing\Inference\Field\InferenceFields;
+use Mindee\V2\Parsing\Inference\Postprocessing\ComputedFields;
 use Mindee\V2\Parsing\Inference\RagMetadata;
 use Mindee\V2\Parsing\Inference\RawText;
 use Stringable;
@@ -30,6 +31,11 @@ class ExtractionResult implements Stringable
     public ?RagMetadata $rag;
 
     /**
+     * @var ComputedFields|null Outputs of active postprocessings, if any.
+     */
+    public ?ComputedFields $computedFields;
+
+    /**
      * @param array<string, int|float|string|bool|null|array<array-key, mixed>> $rawResponse Raw server response array.
      */
     public function __construct(array $rawResponse)
@@ -41,6 +47,9 @@ class ExtractionResult implements Stringable
         $this->rag = isset(
             $rawResponse['rag']
         ) ? new RagMetadata($rawResponse['rag']) : null;
+        $this->computedFields = isset($rawResponse['computed_fields'])
+            ? new ComputedFields($rawResponse['computed_fields'])
+            : null;
     }
 
     /**
@@ -53,6 +62,13 @@ class ExtractionResult implements Stringable
             "======",
             $this->fields->toString(),
         ];
+
+        if ($this->computedFields !== null && $this->computedFields->count() > 0) {
+            $parts[] = '';
+            $parts[] = 'Computed Fields';
+            $parts[] = '===============';
+            $parts[] = $this->computedFields->toString();
+        }
 
         return implode("\n", $parts);
     }

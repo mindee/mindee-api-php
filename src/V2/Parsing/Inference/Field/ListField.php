@@ -47,7 +47,7 @@ class ListField extends BaseField
 
         $this->items = [];
         foreach ($rawResponse['items'] as $item) {
-            $this->items[] = BaseField::createField($item, $indentLevel + 1);
+            $this->items[] = BaseField::build($item, $indentLevel + 1);
         }
     }
 

@@ -1,6 +1,10 @@
+## Overall Behavior
+- If instructions are missing critical information, incoherent, inconsistent, or unclear: stop and ask for clarification or confirmation.
+- Limit actions to what is asked for, don't fix or add anything on your own.
+  If something should be added or fixed, stop and ask for clarification.
+- Don't be eager.
+
 ## Code Creation
-- Limit actions to what is asked for, don't fix or add anything on your own. Don't be eager.
-  If there are problems, unforeseen consequences, or inconsistencies with instructions: stop and ask for clarification or confirmation.
 - Method and class descriptions should be succinct and to the point.
   Never describe in detail *what* is done, this is what the code is for.
   If you feel it's important to describe *why* something is done, ask for confirmation before writing.
