@@ -1,5 +1,9 @@
 # Mindee PHP API Library Changelog
 
+## v3.6.0 - 2026-12-17
+### Changes
+* :sparkles: add sort code to v1 payment details (#237)
+
 ## v3.5.0 - 2026-12-03
 ### Changes
 * :sparkles: pass text context to chained model (#231)
