@@ -27,7 +27,7 @@ class InferenceFields extends ArrayObject
     public function __construct(array $rawResponse, private readonly int $indentLevel = 0)
     {
         foreach ($rawResponse as $key => $value) {
-            $this->fields[$key] = BaseField::createField($value, 1);
+            $this->fields[$key] = BaseField::build($value, 1);
         }
         parent::__construct($this->fields);
     }

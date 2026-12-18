@@ -47,7 +47,7 @@ abstract class BaseField implements Stringable
      * @param integer $indentLevel Level of indentation for rst display.
      * @throws MindeeApiException Throws if the field type isn't recognized.
      */
-    public static function createField(array $rawPrediction, int $indentLevel = 0): ListField|ObjectField|SimpleField
+    public static function build(array $rawPrediction, int $indentLevel = 0): ListField|ObjectField|SimpleField
     {
         if (array_key_exists('items', $rawPrediction)) {
             return new ListField($rawPrediction, $indentLevel);

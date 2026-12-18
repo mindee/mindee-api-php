@@ -628,4 +628,67 @@ class ExtractionResponseTest extends TestCase
 
         self::assertTrue($inference->activeOptions->dataSchema->replace);
     }
+
+    /**
+     * computed fields deserialize successfully when all are filled
+     */
+    public function testPostprocessingWhenAllFilledDeserializesComputedFields(): void
+    {
+        $response = $this->loadResponse('postprocessing/response_all_filled.json');
+        $inference = $response->inference;
+        self::assertNotNull($inference);
+
+        $computedFields = $inference->result->computedFields;
+        self::assertNotNull($computedFields);
+        self::assertCount(5, $computedFields);
+
+        self::assertTrue($computedFields->getSimpleField('is_adult')->value);
+        self::assertSame(
+            '123 ANY STREET, TORONTO, ON, MOM OMO, Canada',
+            $computedFields->getSimpleField('complete_address')->value
+        );
+        self::assertEquals(-924.0, $computedFields->getSimpleField('days_valid')->value);
+        self::assertCount(2, $computedFields->getListField('given_names_list')->items);
+
+        $holder = $computedFields->getObjectField('holder');
+        self::assertCount(2, $holder->getListField('given_names')->getSimpleItems());
+        self::assertSame('JANE', $holder->getListField('given_names')->getSimpleItems()[0]->value);
+        self::assertSame('DOE', $holder->getSimpleField('surnames')->value);
+        self::assertSame('1975-11-20', $holder->getSimpleField('date_of_birth')->value);
+        self::assertEquals(51.0, $holder->getSimpleField('age')->value);
+        self::assertSame('TORONTO', $holder->getObjectField('details')->getSimpleField('city')->value);
+
+        $expectedRst = $this->readFileAsString(
+            TestingUtilities::getV2ProductDir() . '/extraction/postprocessing/response_all_filled.rst'
+        );
+        self::assertSame($expectedRst, (string) $inference);
+    }
+
+    /**
+     * computed field error details are exposed
+     */
+    public function testPostprocessingWhenOneErrorExposesErrorDetails(): void
+    {
+        $response = $this->loadResponse('postprocessing/response_errors.json');
+        $inference = $response->inference;
+        self::assertNotNull($inference);
+
+        $computedFields = $inference->result->computedFields;
+        self::assertNotNull($computedFields);
+        self::assertCount(5, $computedFields);
+
+        $errorField = $computedFields->getSimpleField('complete_address');
+        self::assertNull($errorField->value);
+        self::assertNotNull($errorField->error);
+        self::assertTrue($errorField->hasError());
+        self::assertSame('input_error', $errorField->error->code);
+        self::assertStringContainsString('no populated components', $errorField->error->message);
+
+        $holderField = $computedFields->getObjectField('holder');
+        self::assertCount(0, $holderField->fields);
+        self::assertNotNull($holderField->error);
+        self::assertTrue($holderField->hasError());
+        self::assertSame('computation_failed', $holderField->error->code);
+        self::assertSame('Failed to compute object fields.', $holderField->error->message);
+    }
 }
