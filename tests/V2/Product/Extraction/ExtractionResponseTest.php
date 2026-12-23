@@ -681,14 +681,16 @@ class ExtractionResponseTest extends TestCase
         self::assertNull($errorField->value);
         self::assertNotNull($errorField->error);
         self::assertTrue($errorField->hasError());
-        self::assertSame('input_error', $errorField->error->code);
-        self::assertStringContainsString('no populated components', $errorField->error->message);
+        self::assertSame('POSTPROC-001', $errorField->error->code);
+        self::assertSame('Postprocessing Input Error', $errorField->error->title);
+        self::assertStringContainsString('no populated components', $errorField->error->detail);
 
         $holderField = $computedFields->getObjectField('holder');
         self::assertCount(0, $holderField->fields);
         self::assertNotNull($holderField->error);
         self::assertTrue($holderField->hasError());
-        self::assertSame('computation_failed', $holderField->error->code);
-        self::assertSame('Failed to compute object fields.', $holderField->error->message);
+        self::assertSame('POSTPROC-002', $holderField->error->code);
+        self::assertSame('Postprocessing Execution Error', $holderField->error->title);
+        self::assertStringContainsString('compute object', $holderField->error->detail);
     }
 }
